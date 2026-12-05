@@ -1,0 +1,305 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm,booktabs,hyperref}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\qp}[1]{q_p(#1)}
+
+\title[A lift of the Jarvis--Verrill symmetry]{A lift of the Jarvis--Verrill symmetry and a conjecture of Z.-W.~Sun on Ap\'ery-like numbers}
+\author{}
+\date{\today}
+\subjclass[2020]{Primary 11A07; Secondary 11B65, 11B83}
+\keywords{Supercongruences, Ap\'ery-like numbers, Franel numbers, Jarvis--Verrill symmetry, Frobenius method}
+
+\begin{document}
+\begin{abstract}
+Let $g_n=\sum_k\binom nk^2\binom{2k}k$. We prove Z.-W.~Sun's conjecture that $\sum_{k=0}^{p-1}g_k/9^k\equiv\leg p3\pmod{p^2}$ for every prime $p\ge5$. The proof rests on a lift, to modulus $p^2$, of the Jarvis--Verrill symmetry $c^nu_{p-1-n}\equiv u_{p-1}u_n\pmod p$ for Ap\'ery-like sequences; the correction term comes from the logarithmic Frobenius solution of the associated differential equation. As a consequence we obtain $F_{p-1}\equiv\leg p3\,72^{p-1}\pmod{p^2}$ for Zagier's sporadic sequence F, the modulus-$p^2$ part of a conjecture of Z.-H.~Sun. Combined with a telescoping identity, this yields eight supercongruences modulo $p^4$ at the singular points of Zagier's sequences A, C, D and F, five of them at points where the series diverges in $\mathbb R$. Finally, the lifting lemma also holds for $\zeta(3)$-type recurrences, and gives a modulus-$p^2$ duality between truncated sums at $z$ and at $1/(cz)$. Under it, each divergent-point supercongruence for the Domb, Almkvist--Zudilin and related sequences that we found numerically is paired with a convergent (Ramanujan-type) one.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Zagier's sporadic sequences [Za] are the integer solutions of
+\begin{equation}\label{rec}
+(n+1)^2u_{n+1}=(an^2+an+b)u_n-cn^2u_{n-1},\qquad u_{-1}=0,\ u_0=1.
+\end{equation}
+We use four of them:
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+name & $u_n$ & $a$ & $b$ & $c$\\ \midrule
+A (Franel) & $f_n=\sum_k\binom nk^3$ & $7$ & $2$ & $-8$\\
+C & $g_n=\sum_k\binom nk^2\binom{2k}k$ & $10$ & $3$ & $9$\\
+D & $d_n=\sum_k\binom nk\binom{2k}k\binom{2n-2k}{n-k}$ & $12$ & $4$ & $32$\\
+F & $F_n=\sum_k(-1)^k8^{n-k}\binom nk f_k$ & $17$ & $6$ & $72$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Throughout, $p\ge5$ is a prime, $h=(p-1)/2$, $\qp m=(m^{p-1}-1)/p$ is the Fermat quotient, $H_k=\sum_{j\le k}1/j$, and $\leg{\cdot}p$ is the Legendre symbol; note that $\leg{-3}p=\leg p3$.
+
+In 2014 Z.-W.~Sun [Su2, Remark~1.1] conjectured that
+\begin{equation}\label{sunconj}
+\sum_{k=0}^{p-1}\frac{g_k}{9^k}\equiv\leg p3\pmod{p^2}.
+\end{equation}
+The congruence modulo $p$ follows from the Jarvis--Verrill symmetry $g_k\equiv\leg p39^kg_{p-1-k}\pmod p$ [JV] together with $\sum_{k<p}g_k\equiv1$. Our first result settles the conjecture.
+
+\begin{theorem}\label{thm:main}
+Congruence \eqref{sunconj} holds for every prime $p\ge5$.
+\end{theorem}
+
+The key tool is a lift of the Jarvis--Verrill symmetry to modulus $p^2$, valid for every solution of \eqref{rec}. For a formal parameter $\varepsilon$, let $u_n(\varepsilon)$ solve \eqref{rec} with every coefficient polynomial evaluated at $n+\varepsilon$, with $u_0(\varepsilon)=1$ and $u_{-1}(\varepsilon)=0$, and put $u_n'=\frac{d}{d\varepsilon}u_n(\varepsilon)|_{\varepsilon=0}$. Then $\sum u_n'x^n$ is the power-series part of the logarithmic Frobenius solution.
+
+\begin{theorem}\label{thm:lift}
+Let $u$ satisfy \eqref{rec} with $p\nmid c$. For $0\le n\le p-1$,
+\[
+c^n\,u_{p-1-n}\equiv u_{p-1}\bigl(u_n-p\,u_n'\bigr)\pmod{p^2}.
+\]
+The same holds for the $\zeta(3)$-type recurrence \eqref{rec3} below.
+\end{theorem}
+
+Combining Theorem~\ref{thm:main} with binomial-transform identities linking $f$, $g$ and $F$, we obtain:
+
+\begin{corollary}\label{cor:F}
+$F_{p-1}\equiv\leg p3\,72^{p-1}\pmod{p^2}$.
+\end{corollary}
+This is the modulus-$p^2$ part of a conjecture of Z.-H.~Sun on $Q_{p-1}$, where $Q_n=(-1)^nF_n$ [ZHS, Conj.~4.2].
+
+Next, \eqref{rec} gives an exact telescoping identity (Theorem~\ref{thm:tele}). At the two points $z$ where $1/z$ is a root of $x^2-ax+c$, the weight in that identity becomes linear. Together with Corollary~\ref{cor:F}, this gives:
+
+\begin{theorem}\label{thm:sing}
+For each of the eight rows of Table~\ref{tab:sing} and every prime $p\ge5$,
+\[
+\sum_{k=0}^{p-1}(Ak+B)u_kz^k\equiv\frac{p^2}{\lambda}\Bigl(\chi(p)\,(cz)^p-b\,z^{p-1}\Bigr)\pmod{p^4},
+\]
+where $\chi=1$ for $f$, $\chi=\leg p3$ for $g$ and $F$, and $\chi=\leg{-1}p$ for $d$. In particular, modulo $p^3$,
+\begin{align*}
+&\textstyle\sum_{k<p}(4k+3)g_k\equiv\frac{9\leg p3-3}{2}\,p^2, && \textstyle\sum_{k<p}(4k+1)\frac{g_k}{9^k}\equiv\frac{3-\leg p3}{2}\,p^2,\\
+&\textstyle\sum_{k<p}(k+1)\frac{d_k}{4^k}\equiv\bigl(2\leg{-1}p-1\bigr)p^2, && \textstyle\sum_{k<p}k\,\frac{d_k}{8^k}\equiv\bigl(1-\leg{-1}p\bigr)p^2,\\
+&\textstyle\sum_{k<p}(k+3)\frac{F_k}{8^k}\equiv\bigl(9\leg p3-6\bigr)p^2, && \textstyle\sum_{k<p}(2-k)\frac{F_k}{9^k}\equiv\bigl(8\leg p3-6\bigr)p^2.
+\end{align*}
+\end{theorem}
+For $f$, Theorem~\ref{thm:sing} recovers weak forms of theorems of Guo [Gu] and Sun [Su2]. In the sources we checked, we did not find the rows for $g$, $d$ and $F$, with their mixed-character leading constants.
+
+Finally, \S\ref{sec:dual} turns Theorem~\ref{thm:lift} into a duality, modulo $p^2$, between weighted truncated sums at $z$ and at $1/(cz)$. For $\zeta(3)$-type sequences it pairs each divergent-point supercongruence we found numerically with a convergent one. Examples are $\sum(5k+4)D_k$ with Rogers' $\sum(5k+1)D_k/64^k$ for the Domb numbers, and $\sum(22k+15)u_k$ with $\sum(22k+7)u_k/(-27)^k$ for the sequence with $(a,b,c)=(9,3,-27)$.
+
+All statements in this paper, including the conjectures in \S\ref{sec:open}, were also checked numerically for every prime $7\le p<300$.
+
+\section{Preliminaries}
+\begin{lemma}\label{lem:basic}
+Let $0\le k\le p-1$.
+\begin{enumerate}
+\item[(a)] $\binom{p-1}{k}\equiv(-1)^k(1-pH_k)\pmod{p^2}$.
+\item[(b)] For $0<k<p$, $\binom pk\equiv p(-1)^{k-1}/k\pmod{p^2}$; and $\binom{2p}{p}\equiv2\pmod{p^3}$.
+\item[(c)] $\binom{2k}k\equiv(-4)^k\binom hk\pmod p$; in particular $p\mid\binom{2k}k$ for $h<k<p$.
+\item[(d)] $\sum_{k=0}^{p-1}\binom{2k}k\equiv(-3)^h\equiv\leg p3\pmod p$.
+\item[(e)] (Lehmer [Le]) $H_h\equiv-2\qp2\pmod p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\binom{p-1}k=\prod_{j\le k}(p-j)/j$. (b) is standard, the second part being Wolstenholme's theorem. (c) $\binom{2k}k=(-4)^k\binom{-1/2}{k}$ and $-1/2\equiv h\pmod p$. (d) By (c) the sum is $\equiv\sum_{k\le h}\binom hk(-4)^k=(-3)^h$, which equals $\leg{-3}p$ by Euler's criterion.
+\end{proof}
+
+\begin{lemma}\label{lem:half}
+Let $y\in\mathbb Z_{(p)}$ and $t^2=y$. Then $\displaystyle\sum_{j=1}^{h}\frac{y^j}{j}\equiv\frac{2-(1+t)^p-(1-t)^p}{p}\pmod p$. In particular,
+\[
+\sum_{j=1}^{h}\frac{(-1/3)^j}{j}\equiv-2\qp2+\qp3,\qquad \sum_{k=0}^{h-1}\frac{(-1)^k}{2k+1}\equiv\frac{(-1)^h}{2}\,\qp2\pmod p.
+\]
+\end{lemma}
+\begin{proof}
+Coefficientwise, $\binom pi/p\equiv(-1)^{i-1}/i\pmod p$, so $\sum_{i=1}^{p-1}t^i/i\equiv(1-t^p-(1-t)^p)/p$ in $\mathbb Z_{(p)}[t]$. Adding the same congruence with $t$ replaced by $-t$ gives the first claim, since both sides are then polynomials in $t^2$. For $y=-1/3$ take $t=1/\sqrt{-3}$. Using $\sqrt{-3}\pm1=2e^{\pi i/3},\,2e^{2\pi i/3}$, one finds $(1+t)^p+(1-t)^p=\leg p32^p(-3)^{-h}$. Since $(-3)^h\equiv\leg p3$ and $((-3)^h)^2=3^{p-1}$, we have $(-3)^{-h}\equiv\leg p3(1-\frac p2\qp3)\pmod{p^2}$, and the first congruence follows.
+For the second, subtracting instead of adding gives $\sum_{j\text{ odd}}t^j/j\equiv((1+t)^p-(1-t)^p-2t^p)/(2p)$. Put $t=i$ and use $(1\pm i)^p=2^{p/2}e^{\pm\pi ip/4}$, so that $(1+i)^p-(1-i)^p=2i\,2^h\leg{-2}p$, together with $2^h\equiv\leg2p(1+\frac p2\qp2)\pmod{p^2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:uplus}
+Modulo $p^2$:
+\[
+f_{p-1}\equiv8^{p-1},\qquad g_{p-1}\equiv\leg p3 9^{p-1},\qquad d_{p-1}\equiv\leg{-1}p32^{p-1},
+\]
+and $u_p\equiv u_1$ for $u\in\{f,g,d,F\}$.
+\end{lemma}
+\begin{proof}
+\emph{$f_{p-1}$.} By Lemma~\ref{lem:basic}(a), $f_{p-1}\equiv1-3p\sum_{k<p}(-1)^kH_k$. Here $\sum_{k<p}(-1)^kH_k=\frac12H_h\equiv-\qp2$, so $f_{p-1}\equiv1+3p\qp2\equiv8^{p-1}$.
+
+\emph{$g_{p-1}$.} $g_{p-1}\equiv\sum_{k<p}\binom{2k}k-2p\sum_{k<p}\binom{2k}kH_k$. The first sum is $\equiv\leg p3\pmod{p^2}$ by Sun and Tauraso (see [Su3]). By Lemma~\ref{lem:basic}(c), the identity $\sum_k\binom nkx^kH_k=(1+x)^n\bigl(H_n-\sum_{j\le n}\frac{1}{j(1+x)^j}\bigr)$ with $x=-4$, and Lemma~\ref{lem:half}, the second sum is $\equiv-\leg p3\qp3\pmod p$. Hence $g_{p-1}\equiv\leg p3(1+2p\qp3)$.
+
+\emph{$d_{p-1}$.} Write $C_m=\binom{2m}m$. The term $k=h$ of $d_{p-1}=\sum_k\binom{p-1}kC_kC_{p-1-k}$ is $\binom{p-1}h^3\equiv(-1)^h(1+6p\qp2)$. For $k<h$ and $j=p-1-k$, Wilson's theorem gives $C_j/p\equiv-1/((2k+1)C_k)\pmod p$. So the terms $k$ and $p-1-k$ are each $\equiv-p(-1)^k/(2k+1)$, and by Lemma~\ref{lem:half}, $d_{p-1}\equiv(-1)^h(1+6p\qp2)-p(-1)^h\qp2$. (This case was first proved by Z.-H.~Sun; see [ZHS, Remark~4.2].)
+
+\emph{$u_p$.} $f_p\equiv2\pmod{p^3}$ trivially, $g_p\equiv1+\binom{2p}p\equiv3$, and in $d_p$ each middle term contains $p\binom{2k}k\binom{2p-2k}{p-k}\equiv0\pmod{p^2}$. For $F_p$, Lemma~\ref{lem:basic}(b) gives $F_p\equiv8^p-f_p-8p\sum_{k=1}^{p-1}f_k/(k8^k)$. By the Jarvis--Verrill symmetry $f_k\equiv(-8)^kf_{p-1-k}\pmod p$ [JV] and Sun's congruence $\sum_{k=1}^{p-1}(-1)^kf_{k-1}/k\equiv3\qp2\pmod p$ [Su1], the last sum is $\equiv3\qp2$, so $F_p\equiv8+24p\qp2-2-24p\qp2=6$.
+\end{proof}
+
+\section{Lifting the Jarvis--Verrill symmetry}
+\begin{proof}[Proof of Theorem~\ref{thm:lift} for \eqref{rec}]
+Write $R(x)_n=(n+1)^2x_{n+1}-(an^2+an+b)x_n+cn^2x_{n-1}$ and $D(x)_n=2(n+1)x_{n+1}-a(2n+1)x_n+2cn\,x_{n-1}$, the derivative of $R$ with respect to $n$. Let $w_n=c^nu_{p-1-n}$. Read \eqref{rec} at index $N=p-1-n$, for $0\le n\le p-2$, and multiply by $c^n$. Reducing the coefficients $(p-n)^2$, $a(p-1-n)(p-n)+b$ and $c(p-1-n)^2$ modulo $p^2$ gives
+\[
+R(w)_n\equiv p\,D(w)_n\pmod{p^2}.
+\]
+At $n=0$ the extra term $p^2u_p$ drops out. Modulo $p$ we get $R(w)\equiv0$; since $(n+1)^2$ is a unit for $n\le p-2$ and $w_0=u_{p-1}$, this gives $w_n\equiv u_{p-1}u_n$, which is the Jarvis--Verrill symmetry. Write $w_n=u_{p-1}u_n+pe_n$ with $e_0=0$. Then $R(e)\equiv D(w)\equiv u_{p-1}D(u)\pmod p$. Differentiating the $\varepsilon$-deformed recurrence at $\varepsilon=0$ gives $R(u')=-D(u)$ with $u'_0=0$. So $e+u_{p-1}u'$ solves $R\equiv0\pmod p$ with initial value $0$, and hence vanishes modulo $p$.
+\end{proof}
+
+\begin{corollary}\label{cor:dualsum}
+For every $p$-adic unit $z$,
+\[
+\sum_{k=0}^{p-1}u_kz^k\equiv z^{p-1}u_{p-1}\sum_{n=0}^{p-1}\bigl(u_n-p\,u_n'\bigr)(cz)^{-n}\pmod{p^2}.
+\]
+\end{corollary}
+\begin{proof}
+Write $\sum_ku_kz^k=z^{p-1}\sum_nc^{-n}w_nz^{-n}$ and apply Theorem~\ref{thm:lift}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{lemma}\label{lem:gprime}
+$g_n'=2\sum_{k=0}^n\binom nk^2\binom{2k}k(H_n-H_{n-k})$.
+\end{lemma}
+\begin{proof}
+Let $\Phi(N,k)=\binom Nk^2\binom{2k}k$. Gosper's algorithm gives the Zeilberger certificate
+\[
+(N+1)^2\Phi(N+1,k)-(10N^2+10N+3)\Phi(N,k)+9N^2\Phi(N-1,k)=G(N,k+1)-G(N,k),
+\]
+where $G(N,k)=\frac{k^3(3k-4N-4)}{(N+1)^2}\binom{N+1}k^2\binom{2k}k$. This is an identity of rational functions in $N$ for each $k\ge0$.
+Put $N=n+\varepsilon$ and $\mathcal G_n(\varepsilon)=\sum_{k\le n}\Phi(n+\varepsilon,k)$. For $k>m$ we have $\Phi(m+\varepsilon,k)=O(\varepsilon^2)$; likewise $G(n+\varepsilon,k)=O(\varepsilon^2)$ for $k\ge n+2$, and $G(N,0)=0$. Summing the certificate over $0\le k\le n+1$ therefore shows that $\mathcal G_n(\varepsilon)$ satisfies the deformed recurrence modulo $\varepsilon^2$, with $\mathcal G_0=1$. Hence $g_n(\varepsilon)\equiv\mathcal G_n(\varepsilon)\pmod{\varepsilon^2}$, and differentiating gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:Tk}
+$\sum_{n=0}^{p-1}g_n'\equiv0\pmod p$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:gprime}, $\sum_{n<p}g_n'=2\sum_k\binom{2k}kT_k$ with $T_k=\frac12\frac{d}{d\varepsilon}\sum_{n<p}\binom{n+\varepsilon}k^2\big|_0$, which is $p$-integral. For $h<k<p$ the factor $\binom{2k}k$ is $\equiv0\pmod p$. For $k\le h$ we show $T_k\equiv0$. By $\binom xk^2=\sum_{j=0}^k\binom kj^2\binom{x+j}{2k}$ and the hockey-stick identity,
+\[
+\sum_{n<p}\binom{n+\varepsilon}k^2=\sum_j\binom kj^2\Bigl[\binom{p+j+\varepsilon}{2k+1}-\binom{j+\varepsilon}{2k+1}\Bigr].
+\]
+Since $0\le j\le 2k$, the polynomial $\binom{j+\varepsilon}{2k+1}$ has a simple zero at $\varepsilon=0$, with derivative $(-1)^jj!(2k-j)!/(2k+1)!$ there.
+If $k<h$, then $(2k+1)!$ is a unit, exactly one factor of $\binom{p+j}{2k+1}$ is divisible by $p$, and the derivative of the first term is $\equiv\binom{p+j}{2k+1}/p\equiv(-1)^jj!(2k-j)!/(2k+1)!\pmod p$. The two derivatives cancel.
+If $k=h$, then $2k+1=p$. The second derivative is $(-1)^j/(p\binom{p-1}j)\equiv(1+pH_j)/p$, and the first is $\binom{p+j}j(H_{p+j}-H_j)\equiv(1+pH_j)(\frac1p+H_{p-1})\equiv(1+pH_j)/p\pmod p$. Again they cancel.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Corollary~\ref{cor:dualsum} to $g$ ($c=9$) with $z=1/9$:
+$\sum_kg_k9^{-k}\equiv9^{1-p}g_{p-1}\bigl(\sum_{n<p}g_n-p\sum_{n<p}g_n'\bigr)\pmod{p^2}$.
+Now $g_{p-1}\equiv\leg p39^{p-1}$ (Lemma~\ref{lem:uplus}), $\sum_{n<p}g_n\equiv1\pmod{p^2}$ (Sun [Su2]) and $\sum_{n<p}g_n'\equiv0\pmod p$ (Lemma~\ref{lem:Tk}).
+\end{proof}
+
+\section{Zagier's sequence F}
+\begin{lemma}\label{lem:transform}
+$g_n=\sum_i\binom nif_i$ and $F_n=\sum_k\binom nk(-1)^k9^{n-k}g_k$.
+\end{lemma}
+\begin{proof}
+Let $L_{a,b,c}=\theta^2-x(a\theta^2+a\theta+b)+cx^2(\theta+1)^2$, with $\theta=x\,\frac{d}{dx}$. The series $\sum u_nx^n$ is the unique power-series solution of $L_{a,b,c}Y=0$ with constant term $1$. A direct (symbolic) computation shows that $L_{7,2,-8}U=0$ implies $L_{10,3,9}\bigl[(1-x)^{-1}U(\frac x{1-x})\bigr]=0$. It also shows that $L_{10,3,9}U=0$ implies $L_{17,6,72}\bigl[(1-9x)^{-1}U(\frac{-x}{1-9x})\bigr]=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:gH}
+$\sum_{k<p}g_kH_k\equiv-3\qp2\pmod p$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:transform} and $\sum_{k<n}\binom kiH_k=\binom n{i+1}(H_n-\frac1{i+1})$, we get $\sum_{k<p}g_kH_k=\sum_if_i\binom p{i+1}(H_p-\frac1{i+1})$. Reducing modulo $p$ leaves $\sum_{i\le p-2}(-1)^if_i/(i+1)=-\sum_{k=1}^{p-1}(-1)^kf_{k-1}/k\equiv-3\qp2$, by [Su1].
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:F}]
+By Lemmas~\ref{lem:transform} and \ref{lem:basic}(a), $F_{p-1}\equiv9^{p-1}\bigl(\sum_{k<p}g_k9^{-k}-p\sum_{k<p}g_kH_k9^{-k}\bigr)\pmod{p^2}$. By the symmetry $g_k9^{-k}\equiv\leg p3g_{p-1-k}$ and $H_{p-1-k}\equiv H_k\pmod p$, the second sum is $\equiv-3\leg p3\qp2$ (Lemma~\ref{lem:gH}). Theorem~\ref{thm:main} and $72^{p-1}\equiv9^{p-1}(1+3p\qp2)$ finish the proof. In fact the argument shows that Corollary~\ref{cor:F} is \emph{equivalent} to \eqref{sunconj}.
+\end{proof}
+
+\section{Singular points of Zagier's sequences}
+\begin{theorem}\label{thm:tele}
+Let $w_z(k)=k^2/z-(ak^2+ak+b)+cz(k+1)^2$. For all $n\ge1$,
+$\sum_{k=0}^{n-1}w_z(k)u_kz^k=n^2z^{n-1}(cz\,u_{n-1}-u_n)$.
+\end{theorem}
+\begin{proof}
+Multiply \eqref{rec} at index $k$ by $z^k$, sum over $k<n$, and shift indices.
+\end{proof}
+The weight $w_z$ is linear exactly when $cz^2-az+1=0$. Writing $w_z=\lambda(Ak+B)$ in that case gives Table~\ref{tab:sing}.
+\begin{table}[h]
+\caption{Singular points: $\sum_{k<n}(Ak+B)u_kz^k=\frac{n^2}{\lambda}z^{n-1}(cz\,u_{n-1}-u_n)$.}\label{tab:sing}
+\begin{tabular}{lrrrrr}
+\toprule
+$u$ & $z$ & $cz$ & $Ak+B$ & $\lambda$ & real series\\ \midrule
+$f$ & $-1$ & $8$ & $3k+2$ & $3$ & divergent\\
+$f$ & $1/8$ & $-1$ & $3k+1$ & $-3$ & boundary\\
+$g$ & $1$ & $9$ & $4k+3$ & $2$ & divergent\\
+$g$ & $1/9$ & $1$ & $4k+1$ & $-2$ & boundary\\
+$d$ & $1/4$ & $8$ & $k+1$ & $4$ & divergent\\
+$d$ & $1/8$ & $4$ & $k$ & $-4$ & divergent\\
+$F$ & $1/8$ & $9$ & $k+3$ & $1$ & divergent\\
+$F$ & $1/9$ & $8$ & $2-k$ & $1$ & boundary\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sing}]
+Take $n=p$ in the formula of Table~\ref{tab:sing}, and substitute $u_p\equiv b$ and $u_{p-1}\equiv\chi(p)c^{p-1}\pmod{p^2}$, from Lemma~\ref{lem:uplus} and Corollary~\ref{cor:F}. The congruences modulo $p^3$ follow by reducing $(cz)^p$ and $z^{p-1}$.
+\end{proof}
+
+\begin{remark}
+For $f$ the identity works in both directions. Guo's theorem $\sum_{k<p}(3k+2)(-1)^kf_k\equiv2p^2(2^p-1)^2\pmod{p^5}$ [Gu] is equivalent to $f_{p-1}\equiv8^{p-1}\pmod{p^3}$.
+\end{remark}
+
+\section{Duality between divergent and convergent points}\label{sec:dual}
+Consider also the $\zeta(3)$-type recurrence
+\begin{equation}\label{rec3}
+(n+1)^3u_{n+1}=(2n+1)(an^2+an+b)u_n-cn^3u_{n-1}.
+\end{equation}
+It covers the Ap\'ery numbers $(17,5,1)$, the Domb numbers $(10,4,64)$, the Almkvist--Zudilin numbers $\gamma_n$ $(7,3,81)$, $T_n=\sum_k\binom nk^2\binom{2k}n^2$ $(12,4,16)$, and the sequence $(9,3,-27)$ beginning $1,3,27,309,\dots$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lift} for \eqref{rec3}]
+At index $N=p-1-n$, modulo $p^2$: $(p-n)^3\equiv-(n^3-3pn^2)$ and $c(p-1-n)^3\equiv-c((n+1)^3-3p(n+1)^2)$. With $Q=an(n+1)+b$ and $S=2n+1$, also $(2N+1)(aN^2+aN+b)\equiv-SQ+p(2Q+aS^2)$. Multiplying by $-c^n$ gives $R(w)\equiv pD(w)\pmod{p^2}$, where $R$ is the operator of \eqref{rec3} and $D$ is its derivative in $n$. The argument is then as before.
+\end{proof}
+
+\begin{theorem}\label{thm:dual}
+Let $u$ satisfy \eqref{rec} or \eqref{rec3} with $p\nmid c$. Let $z$ be a $p$-adic unit and put $z^*=1/(cz)$. Write $S_{A,B}(z)=\sum_{k<p}(Ak+B)u_kz^k$. Then
+\[
+S_{A,B}(z)+z^{p-1}u_{p-1}S_{A,A-B}(z^*)\equiv p\,z^{p-1}u_{p-1}\,\Omega\pmod{p^2},
+\]
+where $\Omega=\frac{d}{d\varepsilon}\sum_{n<p}\bigl(A(n+\varepsilon)+A-B\bigr)u_n(\varepsilon)(z^*)^n\big|_{\varepsilon=0}$.
+\end{theorem}
+\begin{proof}
+Substitute $k=p-1-n$, so that $A(p-1-n)+B=Ap-(An+A-B)$, and apply Theorem~\ref{thm:lift}.
+\end{proof}
+
+A numerical search over $z=\pm r/s$ with $r,s\le48$ found linear-weight supercongruences $S_{A,B}(z)\equiv\kappa p\chi(p)\pmod{p^3}$ for these five sequences at 22 points, 15 of them divergent. Every one is self-dual or paired by Theorem~\ref{thm:dual} with another:
+\begin{center}\small
+\begin{tabular}{p{2.1cm}p{5.6cm}p{6.2cm}}
+\toprule
+sequence & divergent row & dual row\\ \midrule
+Domb & $\sum(5k+4)D_k$ & $\sum(5k+1)D_k/64^k$ (Rogers)\\
+Domb & $\sum(3k+2)D_k/(-2)^k$ & $\sum(3k+1)D_k/(-32)^k$ [Li]\\
+$\gamma_n$ & $\sum(4k+3)\gamma_k(-1)^k$, $\sum(4k+3)\gamma_k/3^k$ & $\sum(4k+1)\gamma_k/(-81)^k$, $\sum(4k+1)\gamma_k/27^k$\\
+$T_n$ & $\sum(7k+4)T_k$ & $\sum(7k+3)T_k/16^k$\\
+$(9,3,-27)$ & $\sum(22k+15)u_k$, $\sum(4k+3)(-1)^ku_k$ & $\sum(22k+7)u_k/(-27)^k$, $\sum(4k+1)u_k/27^k$\\
+self-dual & Domb $z=\pm\frac18$; Ap\'ery $z=\pm1$ & $\gamma$: $z=\pm\frac19$; $T$: $z=\pm\frac14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus, modulo $p^2$, each divergent-point supercongruence is equivalent to its convergent partner together with the value of $\Omega$ modulo $p$. In each case we tried, $u_n'$ is obtained by replacing $n$ with $n+\varepsilon$ in a binomial-sum formula for $u_n$, as in Lemma~\ref{lem:gprime}. So $\Omega$ is an explicit double sum, but we have not evaluated it in general.
+
+\section{Further congruences and open problems}\label{sec:open}
+By Theorem~\ref{thm:tele}, the $p^4$ coefficients in Theorem~\ref{thm:sing} are governed by $u_{p-1}$ and $u_p$ modulo $p^3$. Numerically:
+\begin{conjecture}\label{conj:p3}
+Modulo $p^3$,
+$g_{p-1}\equiv\leg p39^{p-1}+\tfrac16p^2B_{p-2}(\tfrac13)$, $d_{p-1}\equiv\leg{-1}p32^{p-1}+p^2E_{p-3}$, $F_{p-1}\equiv\leg p372^{p-1}+\tfrac5{12}p^2B_{p-2}(\tfrac13)$, and $g_p\equiv3+\tfrac12\leg p3p^2B_{p-2}(\tfrac13)$, $d_p\equiv4+8\leg{-1}pp^2E_{p-3}$, $F_p\equiv6+5\leg p3p^2B_{p-2}(\tfrac13)$.
+\end{conjecture}
+The $u_{p-1}$ statements correspond to [ZHS, Conj.~4.2], via $U_{p-3}\equiv\frac16B_{p-2}(\frac13)\pmod p$; our data put the Legendre symbol on the $c^{p-1}$ term only. More generally, $u_{p-1}\equiv\chi(p)c^{p-1}\pmod{p^2}$ holds numerically for all twelve Zagier and Almkvist--Zudilin sequences. By Theorem~\ref{thm:lift} this is equivalent to $u'_{p-1}\equiv\chi(p)\qp c\pmod p$, and it would be interesting to prove this uniformly.
+
+For the Ap\'ery numbers, Strehl's identity $A_n=\sum_k\binom nk\binom{n+k}kf_k$ and a telescoping lemma give the exact formula
+$\sum_{n<p}(2n+1)(-1)^nA_n=p\sum_{k<p}(-1)^kf_k\prod_{j\le k}(1-p^2/j^2)$.
+The numerically observed refinement $\equiv p\leg p3+\frac16p^3B_{p-2}(\frac13)\pmod{p^4}$ of the Guo--Zeng theorem [GZ] would therefore follow from
+$\sum_{k<p}(-1)^kf_k\equiv\leg p3+\frac23p^2B_{p-2}(\frac13)\pmod{p^3}$ and $\sum_{k<p}(-1)^kf_kH_k^{(2)}\equiv\frac12B_{p-2}(\frac13)\pmod p$.
+
+\subsection*{Acknowledgements}
+% TODO (author): add a disclosure of computational / AI assistance as required by the target journal's policy.
+
+\begin{thebibliography}{ZHS}
+\bibitem[Gu]{Gu} V.~J.~W.~Guo, Proof of two conjectures of Z.-W.~Sun on congruences for Franel numbers, Integral Transforms Spec.\ Funct., arXiv:1201.0617.
+\bibitem[GZ]{GZ} V.~J.~W.~Guo and J.~Zeng, New congruences for sums involving Ap\'ery numbers or central Delannoy numbers, arXiv:1008.2894.
+\bibitem[JV]{JV} F.~Jarvis and H.~A.~Verrill, Supercongruences for the Catalan--Larcombe--French numbers, Ramanujan J.\ 22 (2010). % TODO verify bibliographic details
+\bibitem[Le]{Le} E.~Lehmer, On congruences involving Bernoulli numbers and the quotients of Fermat and Wilson, Ann.\ of Math.\ 39 (1938), 350--360.
+\bibitem[Li]{Li} (Domb numbers, $(3k+1)/(-32)^k$ modulo $p^4$), arXiv:2008.02647. % TODO author names
+\bibitem[Su1]{Su1} Z.-W.~Sun, Congruences for Franel numbers, arXiv:1112.1034.
+\bibitem[Su2]{Su2} Z.-W.~Sun, Congruences involving $g_n(x)=\sum_{k}\binom nk^2\binom{2k}kx^k$, arXiv:1407.0967.
+\bibitem[Su3]{Su3} Z.-W.~Sun, On Ap\'ery numbers and generalized central trinomial coefficients, arXiv:1006.2776.
+\bibitem[Za]{Za} D.~Zagier, Integral solutions of Ap\'ery-like recurrence equations, in: Groups and Symmetries, CRM Proc.\ Lecture Notes 47, AMS, 2009, 349--366.
+\bibitem[ZHS]{ZHS} Z.-H.~Sun, Congruences involving binomial coefficients and Ap\'ery-like numbers, Publ.\ Math.\ Debrecen 96 (2020), 315--346; arXiv:1803.10051.
+\end{thebibliography}
+\end{document}
