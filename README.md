@@ -1,4 +1,4 @@
-# A lift of the Jarvis–Verrill symmetry and a conjecture of Z.-W. Sun on Apéry-like numbers
+# A lift of the Jarvis–Verrill symmetry and conjectures of Z.-W. Sun and Z.-H. Sun on Apéry-like numbers
 
 Anonymous
 
@@ -18,7 +18,8 @@ where u′_n are the coefficients of the logarithmic Frobenius solution. The lif
 
 | Folder | Contents |
 |---|---|
-| [`paper/`](paper) | **Current version**, `jarvis_verrill_lift.pdf` (21 pp., 4 Dec 2026). Its LaTeX source is not yet in the repo. |
+| [`paper/`](paper) | **Current version** (21 pp., 5 Dec 2026): `sun_conjecture_paper.tex` and `.pdf` |
+| [`drafts/v3_4dec/`](drafts/v3_4dec) | Previous 21-page version (4 Dec 2026, PDF only), titled “…and a conjecture of Z.-W. Sun…” |
 | [`drafts/v2_16pp/`](drafts/v2_16pp) | Earlier version (16 pp.): adds the Almkvist–Zudilin section and the mod-p³ results except F_{p−1}, which is still open there. |
 | [`drafts/v1_7pp/`](drafts/v1_7pp) | First draft (7 pp.): Sun's conjecture, F_{p−1} mod p², the singular-point theorems and the duality. |
 | [`notes/`](notes) | Working notes *Supercongruences for Zagier's sporadic sequences at singular points…* (9 pp.), where the telescoping identity and the lift first appear. |
@@ -31,7 +32,7 @@ Every row of `survey/supercongruence_table.csv` was fitted on primes 17 ≤ p < 
 ## Building
 
 ```sh
-cd drafts/v2_16pp && pdflatex sun_conjecture_paper.tex && pdflatex sun_conjecture_paper.tex
+cd paper && pdflatex sun_conjecture_paper.tex && pdflatex sun_conjecture_paper.tex
 ```
 
-The drafts and the notes compile with a standard TeX Live (amsart, booktabs, hyperref).
+The paper, the drafts and the notes compile with a standard TeX Live (amsart, booktabs, hyperref).
